@@ -56,6 +56,9 @@ class PhoneNumber
      */
     public function parse($value = null)
     {
+        $this->number = null;
+        $this->country = null;
+
         if (
             ! is_array($value) ||
             empty($value['number']) ||
@@ -65,10 +68,12 @@ class PhoneNumber
         }
 
         try {
+            $country = strtoupper($value['country']);
             $this->number = $this->instance->parse(
                 $value['number'],
-                $this->country = strtoupper($value['country'])
+                $country
             );
+            $this->country = $country;
         } catch (NumberParseException $e) {
             //
         }
